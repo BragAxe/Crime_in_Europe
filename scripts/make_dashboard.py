@@ -135,7 +135,7 @@ const seqSlate= [[0,"#EAF1F0"],[0.35,"#8FBAB6"],[0.7,"#3E827D"],[1,"#1F5350"]];
 /* ---------- MAP ---------- */
 const OFF = {
   homicide:{scale:seqCrim, unit:"per 100k", title:"Homicide / 100k",
-    hint:"Baltics highest, Italy &amp; Luxembourg lowest &mdash; the most internationally comparable offence."},
+    hint:"In the EU: Baltics highest, Luxembourg &amp; Italy lowest &mdash; the most internationally comparable offence. Non-EU countries are shown for context: Switzerland (0.5) is lower than Italy, and Liechtenstein&rsquo;s 2.5 is a single case."},
   theft:{scale:seqSlate, unit:"per 100k", title:"Theft / 100k",
     hint:"Range explodes (&times;47) and the map inverts: Nordic highs are a <b>recording</b> artefact, not a crime wave."},
   burglary:{scale:seqSlate, unit:"per 100k", title:"Burglary / 100k",
