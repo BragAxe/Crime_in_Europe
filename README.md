@@ -1,4 +1,4 @@
-# Crime in Europe — v2 package (target: 30 e Lode)
+# Crime in Europe — v2 package
 
 Everything needed to submit, reproduce and host the pitch. The deck is already
 built and clean; you only have to add your identity and the two real URLs, then
@@ -95,9 +95,12 @@ python check_deck.py && python test_qr.py
 
 ## 3. Reproducing every number (the notebook)
 
-Upload **`analysis.ipynb`** to Google Colab (or run locally), then `Run all` and
-upload `data/crime_clean_eu27_long.csv` *(or the original Eurostat export)* when
-prompted. It prints the verified figure sheet and regenerates the four figures.
+Upload **`analysis.ipynb`** to Google Colab (or run locally), then `Run all`. The
+notebook reads `data/crim_off_cat_linear_2_0.csv` (the original Eurostat export)
+from this project's public GitHub repo; if it sits next to the notebook it uses the
+local copy, and if the download fails it asks you to upload that file. (Only that
+export works: `crime_clean_eu27_long.csv` lacks the columns the notebook reads.)
+It prints the verified figure sheet and regenerates the four figures.
 Every printed number matches the deck exactly — that Colab link is what you put in
 `URLS["code"]` for the reproducibility requirement.
 
