@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import FancyBboxPatch, Circle
 import matplotlib.patheffects as pe
@@ -24,11 +24,12 @@ OUT  = os.path.join(ROOT, "assets")
 os.makedirs(OUT, exist_ok=True)
 
 # ---- Fonts (Liberation + DejaVu, as v1) ----
+from fonts import find_font
 F = {
- "sans":  "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
- "sansb": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
- "mono":  "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
- "monob": "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+ "sans":  find_font("LiberationSans-Regular.ttf"),
+ "sansb": find_font("LiberationSans-Bold.ttf"),
+ "mono":  find_font("LiberationMono-Regular.ttf"),
+ "monob": find_font("LiberationMono-Bold.ttf"),
 }
 for p in F.values(): fm.fontManager.addfont(p)
 SANS  = fm.FontProperties(fname=F["sans"])
@@ -101,10 +102,7 @@ def logbar(figsize, cover=False):
 # main viz1 with ENLARGED annotation
 fig, ax = logbar((7.8, 5.2))
 hom_i = cats.index("Intentional homicide")
-ax.annotate("", xy=(3_953*1.5, hom_i), xytext=(1.55e5, hom_i+0.75),
-            arrowprops=dict(arrowstyle="-", color=CRIMSON, lw=1.2,
-                            connectionstyle="arc3,rad=-0.25"))
-ax.text(1.65e5, hom_i+0.95, "\u2248 1 330\u00d7 more thefts\nthan homicides",
+ax.text(2.5e4, hom_i, "\u2248 1 330\u00d7 more thefts\nthan homicides",
         fontproperties=SANSB, fontsize=12.5, color=CRIMSON, va="center", ha="left")
 fig.subplots_adjust(left=0.225, right=0.965, top=0.965, bottom=0.115)
 p1=f"{OUT}/viz1_composition.png"
@@ -176,10 +174,10 @@ ax.annotate("Baltics — highest\nrates in Europe",
             arrowprops=dict(arrowstyle="-", color=INK, lw=1.1,
                             connectionstyle="arc3,rad=-0.2"))
 # low-rate note bottom-centre (IT & LU are lowest, far apart -> text only)
-ax.text(4.9, -0.7,
-        "Lowest recorded rates: Italy 0.6, Luxembourg 0.3 \u2014 the reverse of the\n"
-        "\u2018dangerous South\u2019 stereotype; homicide is the most comparable offence.",
-        fontproperties=SANS, fontsize=8.8, color=MUTE, ha="center", va="top")
+ax.text(1.15, rows-0.15,
+        "Lowest recorded rates: Italy 0.6,\nLuxembourg 0.3 \u2014 the reverse of the\n"
+        "\u2018dangerous South\u2019 stereotype;\nhomicide is the most comparable\noffence.",
+        fontproperties=SANS, fontsize=8.8, color=MUTE, ha="left", va="top")
 
 ax.set_xlim(-0.3, cols+0.3); ax.set_ylim(-1.4, rows+0.5)
 ax.set_aspect("equal"); ax.axis("off")
@@ -229,7 +227,10 @@ ax.yaxis.grid(True, color=GRID, lw=0.8, zorder=0); ax.set_axisbelow(True)
 ax.set_xticks(range(2008,2025,2))
 ax.tick_params(colors=MUTE, length=0, labelsize=9)
 for t in ax.get_xticklabels()+ax.get_yticklabels(): t.set_fontproperties(MONO)
+ax.yaxis.set_major_locator(MultipleLocator(1))
 ax.yaxis.set_major_formatter(FuncFormatter(lambda x,_: f"{x:.0f}M"))
+labs = [f"{t:.0f}M" for t in ax.get_yticks() if 3.8 <= t <= 7.7]
+assert len(labs) == len(set(labs)), labs
 ax.set_ylabel("Police-recorded thefts · EU-27", fontproperties=SANS,
               fontsize=9.5, color=MUTE)
 # annotations
@@ -288,13 +289,13 @@ for rect,g,v in zip(b2, growth, idx2024):
                 ha="center", fontproperties=SANSB, fontsize=14, color=CRIMSON)
 leg=ax.legend(loc="upper left", frameon=False, prop=SANS, fontsize=9)
 # reporting caveat band inside plot
-ax.text(0.985, 0.055,
+fig.text(0.5, 0.02,
         "Same country basket at both endpoints (SV 27/27; rape 26/27, Italy n/a).\n"
         "Eurostat: partly improved reporting & awareness, not incidence alone.",
-        transform=ax.transAxes, ha="right", va="bottom",
+        ha="center", va="bottom",
         fontproperties=SANS, fontsize=8.3, color=MUTE,
         bbox=dict(boxstyle="round,pad=0.5", fc="#FBF8F1", ec=GRID, lw=0.8))
-fig.subplots_adjust(left=0.10, right=0.97, top=0.95, bottom=0.10)
+fig.subplots_adjust(left=0.10, right=0.97, top=0.95, bottom=0.20)
 p4=f"{OUT}/viz4_sexualviolence.png"
 fig.savefig(p4, dpi=300, facecolor=PAPER); plt.close(fig); strip_png(p4)
 print("saved", p4)

@@ -22,14 +22,15 @@ W, H = 1280.0, 720.0
 TOTAL = 11
 
 # ---------- fonts ----------
+from fonts import find_font
 F = {
- "sans":  "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
- "sansb": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
- "sansi": "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf",
- "mono":  "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
- "monob": "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
- "serif": "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
- "serifi":"/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+ "sans":  find_font("LiberationSans-Regular.ttf"),
+ "sansb": find_font("LiberationSans-Bold.ttf"),
+ "sansi": find_font("LiberationSans-Italic.ttf"),
+ "mono":  find_font("LiberationMono-Regular.ttf"),
+ "monob": find_font("LiberationMono-Bold.ttf"),
+ "serif": find_font("DejaVuSerif.ttf"),
+ "serifi":find_font("DejaVuSerif-Italic.ttf"),
 }
 NAME = {"sans":"Sans","sansb":"SansB","sansi":"SansI","mono":"Mono",
         "monob":"MonoB","serif":"Serif","serifi":"SerifI"}
@@ -262,7 +263,7 @@ for i,(tag,body) in enumerate(items):
     c.setStrokeColor(RULE); c.setLineWidth(1); c.line(x,by-12,x+c3,by-12)
     para(c,body,x,by-30,c3,f="Sans",s=11,lead=16,col=MUTE)
 # Bottom strip — reproducibility (link+QR) and AI disclosure
-sy=118; sh=118
+sy=190; sh=118
 card(c,MX,sy-sh,W-2*MX,sh,r=10,shadow=False)
 # QR
 qx=MX+22; qsz=94
@@ -294,8 +295,8 @@ cards=[
   "The fastest-rising records, on a fixed country basket. Eurostat ties part of it to better reporting — recorded crime measures the system’s response as much as the underlying reality.",CRIM),
  ("−20% → +21%","THEFT · PANDEMIC TROUGH then REBOUND",
   "A near round-trip: thefts fell ~20% to 2021, rebounded ~21% by 2024, then cooled 2% year-on-year — yet still far below 7.4 M in 2008. Shocks move property crime sharply but briefly.",SLATE),
- ("47× spread","THEFT RATE vs HOMICIDE RATE · BY COUNTRY",
-  "Geography inverts reputation: Luxembourg records Europe’s highest theft rate yet its lowest homicide rate. Theft ranks track recording practice; homicide — the most comparable offence — puts the Baltics highest.",SLATE),
+ ("47× spread","THEFT RATE · 35 EUROPEAN COUNTRIES",
+  "Theft rates show a 47× spread across 35 European countries — Luxembourg highest — yet Luxembourg has the lowest homicide rate. Theft ranks track recording practice; homicide — the most comparable offence — puts the Baltics highest.",SLATE),
 ]
 colw=(W-2*MX-40)/2; gut=40; ch=132; top=H-206
 for i,(stat,lab,note,acc) in enumerate(cards):
@@ -344,7 +345,7 @@ c.showPage()
 cardx,cardw,cardy,cardh = viz_slide(7,"06 — DATA VISUALISATION 2 · GEOGRAPHY",
     "The map of crime defies its reputation",
     ["Intentional homicide is the most internationally comparable offence — least sensitive to how each country records crime. Mapped per 100 000 in 2024, it puts the Baltics highest and much of the Mediterranean south (Italy, Spain) lowest, inverting the usual stereotype.",
-     "Theft rate tells the opposite story — a 47× spread led by Luxembourg — but that ranking tracks recording practice, not danger. This answers research question 2: geography depends entirely on which offence you count."],
+     "Theft rate tells the opposite story — a 47× spread across 35 European countries, led by Luxembourg — but that ranking tracks recording practice, not danger. This answers research question 2: geography depends entirely on which offence you count."],
     f"{A}/viz2_map_homicide.png")
 # interactive callout ribbon under the text
 ry=150
@@ -361,7 +362,7 @@ c.showPage()
 # ---------------- 8. VIZ 3 — THEFT TREND ----------------
 viz_slide(8,"07 — DATA VISUALISATION 3 · MATPLOTLIB",
     "Property crime dipped, then bounced back",
-    ["Theft is the single largest offence, so its trend drives the headline. It had been falling for a decade when the 2020–21 lockdowns cut opportunity: recorded thefts fell about 20% to a 2021 trough.",
+    ["Theft is the single largest offence, so its trend drives the headline. It had been falling steadily since 2013 when the 2020–21 lockdowns cut opportunity: recorded thefts fell about 20% to a 2021 trough.",
      "The reopening reversed most of it — a ~21% rebound by 2024, then a 2% cooling year-on-year. This answers research question 3: the pandemic was a sharp shock on a longer downward path (7.4 M in 2008 → 5.26 M today)."],
     f"{A}/viz3_theft_trend.png",
     italic="Recorded thefts respond to opportunity — mobility, retail footfall — as much as to policing.",
