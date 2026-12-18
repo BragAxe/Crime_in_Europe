@@ -45,6 +45,10 @@ check("47× spread across 35" in text, "'47× spread across 35' missing (decisio
 check("falling for a decade" not in text, "'falling for a decade' still present (T2)")
 check("Baltics highest in the EU" in text, "'Baltics highest in the EU' missing (slide 7 scope)")
 check("(Italy, Spain) lowest" not in text, "'(Italy, Spain) lowest' still present (slide 7)")
+check("2008–2024 — why" not in text, "cover subtitle still joined by an em-dash (slide 1)")
+check("Why “is crime rising?” has no single answer." in text, "cover subtitle second line missing (slide 1)")
+check("each gridline is ×10" in text and "theft is 21× larger" in text, "log-scale reading guide missing (slide 6)")
+check("For policymakers and journalists" in text, "'so what' line missing (slide 10)")
 
 # --- link annotations ---
 uris = set()

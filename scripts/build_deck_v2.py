@@ -154,8 +154,10 @@ for i,ln in enumerate(["CRIME IN EUROPE:","ONE WORD,","MANY TRENDS"]):
 c.setFillColor(CRIM); c.setFont("SansB",60)
 c.drawString(MX+sw("MANY TRENDS","SansB",60)+4,H-178-2*66,".")
 c.setFillColor(MUTE)
-para(c,"Police-recorded offences in the EU, 2008–2024 — why “is crime rising?” has no single answer.",
-     MX,H-392,540,f="SerifI",s=15,lead=24,col=MUTE)
+# two deliberate lines (no em-dash joining label and sentence; keeps the quoted question unbroken)
+for i,ln in enumerate(["Police-recorded offences in the EU, 2008–2024.",
+                       "Why “is crime rising?” has no single answer."]):
+    para(c,ln,MX,H-392-i*24,540,f="SerifI",s=15,lead=24,col=MUTE)
 iy=146
 c.setStrokeColor(CRIM); c.setLineWidth(2); c.line(MX,iy+44,MX,iy-44)
 tspace(c,"STUDENT",MX+16,iy+34,"MonoB",8.5,FAINT,gap=1.5)
@@ -337,8 +339,8 @@ viz_slide(6,"05 — DATA VISUALISATION 1 · MATPLOTLIB",
     ["Ranking every major offence by its 2024 count puts the debate in proportion. Theft alone — 5.26 million recorded offences — plus burglary make up the overwhelming majority of recorded crime in the EU-27.",
      "On a logarithmic scale the gap is stark: roughly 1 330 recorded thefts for every intentional homicide. The rarest offences are also the gravest — answering research question 1."],
     f"{A}/viz1_composition.png",
-    italic="A log scale is used because the categories span more than three orders of magnitude.",
-    italic_lines=2)
+    italic="Log scale (the categories span more than three orders of magnitude): each gridline is ×10. Theft’s bar looks less than twice robbery’s, yet theft is 21× larger.",
+    italic_lines=3)
 c.showPage()
 
 # ---------------- 7. VIZ 2 — MAP + interactive ----------------
@@ -397,6 +399,12 @@ for t,b in concl:
     c.setFillColor(INK); c.setFont("SansB",12.5); c.drawString(MX+16,ty,t)
     ty=para(c,b,MX+16,ty-17,560-16,f="Sans",s=11.5,lead=16,col=MUTE)
     ty-=9
+# so what: the implication for the people who quote these figures
+ty-=14
+c.setStrokeColor(CRIM); c.setLineWidth(2); c.line(MX,ty+8,MX,ty-66)
+tspace(c,"SO WHAT",MX+16,ty-2,"MonoB",8.5,CRIM,gap=1.4)
+para(c,"For policymakers and journalists: never quote “crime” as one number. Name the offence, compare countries on homicide rather than theft, and read part of the sexual-violence rise as more reporting, not only more crime.",
+     MX+16,ty-22,560-16,f="Sans",s=12.5,lead=18,col=INK)
 # right: deliverables card with clickable links + QR
 dx=MX+620; dw=W-MX-dx; dyt=H-196; dh=360
 card(c,dx,dyt-dh,dw,dh,r=12)
