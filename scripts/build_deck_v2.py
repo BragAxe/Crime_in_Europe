@@ -296,7 +296,7 @@ cards=[
  ("−20% → +21%","THEFT · PANDEMIC TROUGH then REBOUND",
   "A near round-trip: thefts fell ~20% to 2021, rebounded ~21% by 2024, then cooled 2% year-on-year — yet still far below 7.4 M in 2008. Shocks move property crime sharply but briefly.",SLATE),
  ("47× spread","THEFT RATE · 35 EUROPEAN COUNTRIES",
-  "Theft rates show a 47× spread across 35 European countries — Luxembourg highest — yet Luxembourg has the lowest homicide rate. Theft ranks track recording practice; homicide — the most comparable offence — puts the Baltics highest.",SLATE),
+  "Theft rates show a 47× spread across 35 European countries — Luxembourg highest — yet Luxembourg has the lowest homicide rate. Theft ranks track recording practice; homicide — the most comparable offence — puts the Baltics highest in the EU.",SLATE),
 ]
 colw=(W-2*MX-40)/2; gut=40; ch=132; top=H-206
 for i,(stat,lab,note,acc) in enumerate(cards):
@@ -344,7 +344,7 @@ c.showPage()
 # ---------------- 7. VIZ 2 — MAP + interactive ----------------
 cardx,cardw,cardy,cardh = viz_slide(7,"06 — DATA VISUALISATION 2 · GEOGRAPHY",
     "The map of crime defies its reputation",
-    ["Intentional homicide is the most internationally comparable offence — least sensitive to how each country records crime. Mapped per 100 000 in 2024, it puts the Baltics highest and much of the Mediterranean south (Italy, Spain) lowest, inverting the usual stereotype.",
+    ["Intentional homicide is the most internationally comparable offence — least sensitive to how each country records crime. Mapped per 100 000 in 2024, it puts the Baltics highest in the EU and much of the south (Italy, Portugal, Spain) in the lower half, inverting the usual stereotype.",
      "Theft rate tells the opposite story — a 47× spread across 35 European countries, led by Luxembourg — but that ranking tracks recording practice, not danger. This answers research question 2: geography depends entirely on which offence you count."],
     f"{A}/viz2_map_homicide.png")
 # interactive callout ribbon under the text
@@ -390,7 +390,7 @@ concl=[
  ("Volume ≠ gravity","Property crime dominates the count (5.26 M thefts); the gravest offence, homicide, is ~1 330× rarer."),
  ("Trends diverge","Theft is down over the decade with a COVID dip-and-rebound; sexual-violence reports are up 94%."),
  ("Reporting matters","Part of the sexual-violence rise reflects better reporting — the data measure the system, not only reality."),
- ("Geography ≠ reputation","Homicide is highest in the Baltics, not the south; theft rankings track recording practice, not danger."),
+ ("Geography ≠ reputation","In the EU, homicide peaks in the Baltics, not the south; theft ranks track recording practice, not danger."),
 ]
 for t,b in concl:
     c.setFillColor(CRIM); c.setFont("SansB",12); c.drawString(MX,ty,"›")

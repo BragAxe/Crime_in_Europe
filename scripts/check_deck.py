@@ -43,6 +43,8 @@ for k, v in STUDENT.items():
     check(v in text, f"student {k} {v!r} missing from text")
 check("47× spread across 35" in text, "'47× spread across 35' missing (decision T1)")
 check("falling for a decade" not in text, "'falling for a decade' still present (T2)")
+check("Baltics highest in the EU" in text, "'Baltics highest in the EU' missing (slide 7 scope)")
+check("(Italy, Spain) lowest" not in text, "'(Italy, Spain) lowest' still present (slide 7)")
 
 # --- link annotations ---
 uris = set()

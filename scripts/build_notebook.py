@@ -213,10 +213,11 @@ cells.append(code(
 cells.append(md(
 "## 5 · Geography — homicide rate vs theft rate (per 100 000)",
 "",
-"Answers RQ2. Homicide (the most comparable offence) is highest in the Baltics and lowest in",
-"much of the south — inverting the stereotype. Theft rate inverts *that* (Luxembourg highest),",
+"Answers RQ2. Within the EU-27, homicide (the most comparable offence) is highest in the Baltics",
+"and lower across much of the south — inverting the stereotype. Theft rate inverts *that* (Luxembourg highest),",
 "because theft rankings track recording practice, not danger. The deck renders this as a map;",
-"here it is a ranked view plus the key spans.",
+"here it is a ranked view plus the key spans. The ranking also shows non-EU countries for context:",
+"Liechtenstein's 2.5 is a single homicide in a population of about 40 000.",
 ))
 cells.append(code(
 "rate_off=['homicide','theft','burglary','robbery']",
@@ -239,7 +240,7 @@ cells.append(code(
 "ax.grid(axis='x',color=GRID); ax.set_axisbelow(True)",
 "for s in ['top','right','left']: ax.spines[s].set_visible(False)",
 "ax.set_xlabel('Intentional homicide, per 100 000 (2024)')",
-"ax.set_title('Homicide is highest in the Baltics — not the south',loc='left',fontsize=13,fontweight='bold',color=INK)",
+"ax.set_title('In the EU, homicide is highest in the Baltics — not the south',loc='left',fontsize=13,fontweight='bold',color=INK)",
 "plt.tight_layout(); plt.savefig('fig2_homicide_rate.png'); plt.show()",
 ))
 

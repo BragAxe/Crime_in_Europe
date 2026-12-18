@@ -168,16 +168,21 @@ for geo in HI:
                         edgecolor=INK, lw=1.4, zorder=5))
 # outlier callout — Baltics (ringed), label to the right of the cluster
 lv_x, lv_y = GRID_POS["LV"][1], rows-1-GRID_POS["LV"][0]
-ax.annotate("Baltics — highest\nrates in Europe",
+ax.annotate("Baltics — highest\nrates in the EU",
             xy=(lv_x+0.62, lv_y+0.5), xytext=(lv_x+1.7, lv_y+0.9),
             fontproperties=SANSB, fontsize=10.5, color=INK, va="center", ha="left",
             arrowprops=dict(arrowstyle="-", color=INK, lw=1.1,
                             connectionstyle="arc3,rad=-0.2"))
 # low-rate note bottom-centre (IT & LU are lowest, far apart -> text only)
 ax.text(1.15, rows-0.15,
-        "Lowest recorded rates: Italy 0.6,\nLuxembourg 0.3 \u2014 the reverse of the\n"
+        "Lowest EU rates: Luxembourg 0.3,\nItaly 0.6 \u2014 the reverse of the\n"
         "\u2018dangerous South\u2019 stereotype;\nhomicide is the most comparable\noffence.",
         fontproperties=SANS, fontsize=8.8, color=MUTE, ha="left", va="top")
+
+# non-EU tiles are context only; LI is a one-case outlier
+ax.text(cols+0.1, -0.55,
+        "Non-EU countries shown for context.\nLiechtenstein 2.5 = a single homicide\n(population \u2248 40 000).",
+        fontproperties=SANS, fontsize=8.2, color=MUTE, ha="right", va="top")
 
 ax.set_xlim(-0.3, cols+0.3); ax.set_ylim(-1.4, rows+0.5)
 ax.set_aspect("equal"); ax.axis("off")
